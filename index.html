@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR" referrerpolicy="no-referrer">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Dignidade Já | Abaixo-Assinado — Presídio Regional de Criciúma/SC</title>
+  <style>
+    :root {
+      --bg: #0b1324;
+      --surface: #152238;
+      --surface-2: #080d18;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --blue-sc: #2563eb;
+      --red-sc: #dc2626;
+      --white-sc: #f8fafc;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.22);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e3a8a 0%, var(--bg) 42%, #060a12 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .top-banner {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.22), rgba(220, 38, 38, 0.22));
+      border-bottom: 1px solid rgba(248, 250, 252, 0.22);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--white-sc);
+      font-weight: 600;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 19, 36, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .badge-lgpd {
+      font-size: 0.75rem;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--red-sc);
+      color: var(--white-sc);
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) { background: #ef4444; transform: translateY(-1px); }
+
+    .btn-blue {
+      background: var(--blue-sc);
+      color: var(--white-sc);
+    }
+    .btn-blue:hover:not(:disabled) { background: #3b82f6; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #1e3150; }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.25); }
+
+    .hero {
+      padding: 42px 0 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #bfdbfe;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      max-width: 920px;
+    }
+
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 820px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .highlight-card {
+      background: rgba(21, 34, 56, 0.92);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red-sc);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .highlight-card.blue {
+      border-left-color: var(--blue-sc);
+    }
+
+    .highlight-metric {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fca5a5;
+      margin-bottom: 4px;
+    }
+
+    .highlight-card.blue .highlight-metric {
+      color: #93c5fd;
+    }
+
+    .highlight-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      margin: 24px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .card h2, .card h3 {
+      margin-bottom: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    .stat-meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-sc), var(--red-sc), var(--white-sc));
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .chart-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .axes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .axes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .axis-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .axis-item:hover {
+      background: #172846;
+      border-color: rgba(147, 197, 253, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .axis-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      margin-bottom: 8px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .axis-item:hover .axis-pill {
+      background: rgba(220, 38, 38, 0.25);
+      color: #fca5a5;
+    }
+
+    .axis-item h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+      transition: color 0.2s ease;
+    }
+
+    .axis-item:hover h4 {
+      color: #93c5fd;
+    }
+
+    .axis-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .cta-strip {
+      margin: 28px 0;
+      background: linear-gradient(120deg, rgba(37, 99, 235, 0.2), rgba(220, 38, 38, 0.18));
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: 2px solid var(--blue-sc);
+      border-color: transparent;
+    }
+
+    .checkbox-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .checkbox-row input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--red-sc);
+      flex-shrink: 0;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .alert-success {
+      display: block;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: #dbeafe;
+    }
+
+    .alert-error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .lgpd-box {
+      margin: 24px 0;
+      background: rgba(8, 13, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .lgpd-box h3 { color: var(--text); margin-bottom: 10px; }
+
+    #adminPanel {
+      display: none;
+      margin: 32px 0 60px;
+      background: var(--surface);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .admin-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    @media print {
+      header, .top-banner, .hero, .highlights-grid, .grid-2, .card, .cta-strip, .lgpd-box, footer, .admin-controls, .no-print {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; }
+      #adminPanel { display: block !important; border: none; background: #fff; color: #000; }
+      th, td { color: #000; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-banner">
+    DIGNIDADE JÁ • Mobilização cívica por legalidade, respeito às famílias e direitos básicos no Presídio Regional de Criciúma/SC
+  </div>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#apresentacao" class="brand">
+        <span class="brand-title">DIGNIDADE JÁ</span>
+        <span class="brand-sub">Abaixo-Assinado • Presídio Regional de Criciúma/SC</span>
+      </a>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <span class="badge-lgpd">LGPD • Banco Protegido</span>
+        <a href="#eixos" class="btn btn-secondary">8 Pontos</a>
+        <a href="#assinar" class="btn btn-primary">Quero Assinar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="apresentacao">
+      <span class="hero-tag">PROGRAMA PENA JUSTA • DIREITOS FUNDAMENTAIS • LEGALIDADE</span>
+      <h1>Dignidade Já | Abaixo-Assinado — Presídio Regional de Criciúma/SC</h1>
+      <p class="lead">
+        Este abaixo-assinado reúne cidadãos, familiares e apoiadores para pedir providências institucionais aos órgãos de controle e fiscalização (CNJ, CNMP, MPSC, DPE/SC, OAB/SC, SEJURI/SC e Execução Penal) em favor de condições mínimas de humanidade, transparência e respeito no Presídio Regional de Criciúma/SC.
+      </p>
+      <div class="hero-actions">
+        <a href="#assinar" class="btn btn-primary">Assinar o Abaixo-Assinado Agora</a>
+        <a href="#eixos" class="btn btn-blue">Ver os 8 Pontos Centrais</a>
+        <a href="#lgpd" class="btn btn-secondary">Sigilo e LGPD</a>
+      </div>
+    </section>
+
+    <section class="highlights-grid" aria-label="Destaques da pauta">
+      <div class="highlight-card">
+        <div class="highlight-metric">+1.200 vs. ~720 vagas</div>
+        <div class="highlight-text">Superlotação relatada frente à capacidade nominal declarada, com celas acima do limite e necessidade de colchões dignos.</div>
+      </div>
+      <div class="highlight-card blue">
+        <div class="highlight-metric">Saúde e Banho de Sol</div>
+        <div class="highlight-text">Cobrança por atendimento médico contínuo, urgências ágeis, alimentação adequada e rotina diária de banho de sol.</div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-metric">Defesa, Trabalho e Pecúlio</div>
+        <div class="highlight-text">Acesso a informações processuais e remições, além de transparência sobre horas trabalhadas, saldos e pecúlio.</div>
+      </div>
+      <div class="highlight-card blue">
+        <div class="highlight-metric">Respeito às Famílias</div>
+        <div class="highlight-text">Garantia de visitas presenciais e videochamadas no tempo devido, trato respeitoso e não retaliação.</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Gráfico de Assinaturas Coletadas</h2>
+        <div class="stat-row">
+          <div>
+            <span class="stat-number" id="totalCount">0</span>
+            <span class="stat-meta">assinaturas registradas</span>
+          </div>
+          <span class="stat-meta" id="goalLabel">Meta: 1.000 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <div class="chart-box">
+          <svg id="svgChart" viewBox="0 0 420 185" width="100%" height="185" role="img" aria-label="Gráfico de progresso das assinaturas">
+            <line x1="20" y1="145" x2="400" y2="145" stroke="rgba(148,163,184,0.3)" stroke-width="1.5" />
+            <rect id="barCollected" x="65" y="145" width="110" height="0" rx="8" fill="#2563eb" />
+            <rect id="barRemaining" x="245" y="25" width="110" height="120" rx="8" fill="#334155" />
+            <text id="labelCollectedVal" x="120" y="136" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">0</text>
+            <text id="labelRemainingVal" x="300" y="18" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">1.000</text>
+            <text x="120" y="168" text-anchor="middle" fill="#cbd5e1" font-size="12">Coletadas</text>
+            <text x="300" y="168" text-anchor="middle" fill="#cbd5e1" font-size="12">Restante p/ Meta</text>
+          </svg>
+        </div>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:10px;">
+          Total acumulado no banco de dados. Nenhum nome ou CPF é exibido publicamente.
+        </p>
+      </div>
+
+      <div class="card" id="assinar">
+        <h2>Registrar Sua Assinatura</h2>
+        <p style="color:var(--muted); font-size:0.92rem; margin-bottom:16px;">
+          Preencha seu nome completo e CPF. Seus dados permanecem sob sigilo e acesso exclusivo ao responsável pelo abaixo-assinado.
+        </p>
+
+        <form id="petitionForm" novalidate>
+          <div class="form-group">
+            <label for="fullName">Nome Completo *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Digite seu nome completo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="cpf">CPF *</label>
+            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" required />
+          </div>
+
+          <div class="form-group checkbox-row">
+            <input type="checkbox" id="lgpdConsent" required />
+            <label for="lgpdConsent" style="font-weight:400; color:var(--muted); margin:0;">
+              Declaro que li e concordo com o <a href="#lgpd" style="color:#93c5fd;">Aviso de Privacidade (LGPD)</a> e autorizo o tratamento do meu Nome Completo e CPF exclusivamente para fins de registro e comprovação deste abaixo-assinado, com sigilo e acesso restrito ao controlador.
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitPetitionBtn" style="width:100%;">Confirmar Assinatura</button>
+          <div id="formFeedback" class="alert" role="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" id="eixos">
+      <h2>8 Pontos Centrais de Reivindicação</h2>
+      <p style="color:var(--muted);">
+        Sintetizados a partir da pauta do regime fechado do Presídio Regional de Criciúma/SC e das diretrizes do Programa Pena Justa / ADPF 347:
+      </p>
+      <div class="axes-grid">
+        <div class="axis-item">
+          <span class="axis-pill">PONTO 1 • SUPERLOTAÇÃO</span>
+          <h4>Vagas, Colchões e Banho de Sol</h4>
+          <p>Contenção da superlotação, condições dignas de alojamento e observância do banho de sol diário previsto nas normas vigentes.</p>
+        </div>
+        <div class="axis-item">
+          <span class="axis-pill">
