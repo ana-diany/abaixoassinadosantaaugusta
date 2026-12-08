@@ -644,4 +644,568 @@
           <p>Contenção da superlotação, condições dignas de alojamento e observância do banho de sol diário previsto nas normas vigentes.</p>
         </div>
         <div class="axis-item">
-          <span class="axis-pill">
+          <span class="axis-pill">PONTO 2 • SAÚDE (CF ART. 196)</span>
+          <h4>Assistência Médica e Urgências</h4>
+          <p>Atendimento médico regular, entrega de medicamentos, controle de surtos e prioridade efetiva em urgências e emergências.</p>
+        </div>
+        <div class="axis-item">
+          <span class="axis-pill">PONTO 3 • ALIMENTAÇÃO</span>
+          <h4>Qualidade e Fiscalização</h4>
+          <p>Acompanhamento do preparo, porcionamento, higiene e fiscalização do fornecimento alimentar.</p>
+        </div>
+        <div class="axis-item">
+          <span class="axis-pill">PONTO 4 • JURÍDICO E EXECUÇÃO</span>
+          <h4>Processos, Remição e Regime</h4>
+          <p>Acesso a informações processuais, boletim informativo e andamento de remições, progressão e livramento condicional.</p>
+        </div>
+        <div class="axis-item">
+          <span class="axis-pill">PONTO 5 • SERVIÇO SOCIAL</span>
+          <h4>Agendamentos e Famílias</h4>
+          <p>Agilidade em carteirinhas, comunicação prévia de alterações de visitas e atenção respeitosa às famílias.</p>
+        </div>
+        <div class="axis-item">
+          <span class="axis-pill">PONTO 6 • RESPEITO E PROTEÇÃO</span>
+          <h4>Urbanidade e Não Retaliação</h4>
+          <p>Respeito mútuo, vedação a punições coletivas ou abusos e prevenção de transferências punitivas que afastem o preso da família.</p>
+        </div>
+        <div class="axis-item">
+          <span class="axis-pill">PONTO 7 • TRABALHO E PECÚLIO</span>
+          <h4>Transparência Financeira</h4>
+          <p>Clareza sobre escalas, horas trabalhadas, remuneração, descontos legais e saldos/extratos da conta pecúlio.</p>
+        </div>
+        <div class="axis-item">
+          <span class="axis-pill">PONTO 8 • VÍNCULO FAMILIAR</span>
+          <h4>Visitas Presenciais e Virtuais</h4>
+          <p>Respeito à duração e regularidade das visitas presenciais e videochamadas, preservando os laços familiares.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-strip">
+      <div>
+        <h3 style="margin-bottom:4px;">Sua assinatura fortalece o pedido por dignidade e fiscalização</h3>
+        <p style="color:var(--muted); font-size:0.92rem;">Leva menos de 1 minuto e seus dados ficam protegidos sob sigilo (LGPD).</p>
+      </div>
+      <a href="#assinar" class="btn btn-primary">Ir para o Formulário de Assinatura</a>
+    </div>
+
+    <section class="lgpd-box" id="lgpd">
+      <h3>Aviso de Privacidade e Sigilo de Dados (Lei nº 13.709/2018 — LGPD)</h3>
+      <p>
+        <strong>1. Finalidade:</strong> Os dados coletados (Nome Completo e CPF) destinam-se exclusivamente à formação da lista de apoiadores deste abaixo-assinado e à sua eventual apresentação aos órgãos públicos competentes de fiscalização e controle.
+      </p>
+      <p style="margin-top:8px;">
+        <strong>2. Sigilo e Acesso Exclusivo:</strong> As informações pessoais não são exibidas no painel público (que mostra apenas o total quantitativo de assinaturas) e têm acesso restrito à administração autenticada responsável pela iniciativa.
+      </p>
+      <p style="margin-top:8px;">
+        <strong>3. Direitos do Titular:</strong> Nos termos da LGPD, o titular pode solicitar confirmação de tratamento, acesso, correção ou exclusão de seus dados por meio do canal indicado pela administração do abaixo-assinado.
+      </p>
+    </section>
+
+    <section id="adminPanel">
+      <div class="admin-header">
+        <div>
+          <h2 style="color:#93c5fd;">Painel Restrito — Lista de Assinaturas (Acesso Exclusivo)</h2>
+          <p id="adminSessionInfo" style="font-size:0.88rem; color:var(--muted);">Dados protegidos. Utilize com responsabilidade e sigilo conforme a LGPD.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="logoutAdminBtn">Sair do Painel</button>
+      </div>
+
+      <div class="admin-controls">
+        <input type="text" id="searchAdmin" placeholder="Buscar por nome ou CPF..." style="max-width:260px;" />
+        <input type="number" id="goalInput" min="1" placeholder="Nova meta" style="max-width:140px;" />
+        <button type="button" class="btn btn-secondary" id="updateGoalBtn">Atualizar Meta</button>
+        <button type="button" class="btn btn-primary" id="exportCsvBtn">Exportar CSV</button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome Completo</th>
+              <th>CPF</th>
+              <th>Consentimento LGPD</th>
+              <th>Data/Hora</th>
+              <th class="no-print">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>DIGNIDADE JÁ</strong> • Iniciativa cívica por legalidade e dignidade no sistema prisional (SC).</span>
+      <button type="button" class="btn btn-secondary" id="openAdminBtn" style="padding:8px 14px; font-size:0.85rem;">
+        Acesso Restrito (Admin)
+      </button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal">
+      <h3 style="margin-bottom:8px;">Acesso Restrito do Administrador</h3>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">
+        Entre com o e-mail e a senha cadastrados na autenticação do Supabase.
+      </p>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminEmail">E-mail do Administrador</label>
+          <input type="email" id="adminEmail" placeholder="seu-email@exemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Senha</label>
+          <input type="password" id="adminPassword" required />
+        </div>
+        <div id="adminLoginError" class="alert" style="margin-bottom:12px;"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" id="closeModalBtn">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="modalSubmitBtn">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DO SUPABASE (preencha com os dados do seu projeto)
+    // Nunca coloque a chave service_role aqui; use apenas a chave anon/publishable.
+    // =========================================================================
+    const SUPABASE_URL = "https://SEU_PROJECT_REF.supabase.co";
+    const SUPABASE_ANON_KEY = "SUA_CHAVE_ANON_PUBLICA";
+
+    let adminAccessToken = null;
+    let adminUserEmail = "";
+    let cachedSignatures = [];
+    let currentTotal = 0;
+    let currentGoal = 1000;
+
+    function isSupabaseConfigured() {
+      return (
+        SUPABASE_URL.startsWith("https://") &&
+        !SUPABASE_URL.includes("SEU_PROJECT_REF") &&
+        SUPABASE_ANON_KEY.length > 20 &&
+        !SUPABASE_ANON_KEY.includes("SUA_CHAVE_ANON_PUBLICA")
+      );
+    }
+
+    function onlyDigits(str) {
+      return (str || "").replace(/\D+/g, "");
+    }
+
+    function formatCPF(digits) {
+      const d = onlyDigits(digits).slice(0, 11);
+      return d
+        .replace(/(\d{3})(\d)/, "$1.$2")
+        .replace(/(\d{3})(\d)/, "$1.$2")
+        .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    }
+
+    function isValidCPF(raw) {
+      const cpf = onlyDigits(raw);
+      if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+
+      let sum = 0;
+      for (let i = 0; i < 9; i++) sum += parseInt(cpf.charAt(i), 10) * (10 - i);
+      let rev = 11 - (sum % 11);
+      if (rev === 10 || rev === 11) rev = 0;
+      if (rev !== parseInt(cpf.charAt(9), 10)) return false;
+
+      sum = 0;
+      for (let i = 0; i < 10; i++) sum += parseInt(cpf.charAt(i), 10) * (11 - i);
+      rev = 11 - (sum % 11);
+      if (rev === 10 || rev === 11) rev = 0;
+      return rev === parseInt(cpf.charAt(10), 10);
+    }
+
+    function updateSvgChart(count, goal) {
+      const maxBarHeight = 115;
+      const baseY = 145;
+      const maxScale = Math.max(goal, count, 1);
+
+      const collectedH = Math.min(maxBarHeight, Math.round((count / maxScale) * maxBarHeight));
+      const remaining = Math.max(0, goal - count);
+      const remainingH = Math.min(maxBarHeight, Math.round((remaining / maxScale) * maxBarHeight));
+
+      const barC = document.getElementById("barCollected");
+      const barR = document.getElementById("barRemaining");
+      const lblC = document.getElementById("labelCollectedVal");
+      const lblR = document.getElementById("labelRemainingVal");
+
+      const yC = baseY - collectedH;
+      const yR = baseY - remainingH;
+
+      barC.setAttribute("y", String(yC));
+      barC.setAttribute("height", String(collectedH));
+      lblC.setAttribute("x", "120");
+      lblC.setAttribute("y", String(Math.max(16, yC - 6)));
+      lblC.textContent = count.toLocaleString("pt-BR");
+
+      barR.setAttribute("y", String(yR));
+      barR.setAttribute("height", String(remainingH));
+      lblR.setAttribute("x", "300");
+      lblR.setAttribute("y", String(Math.max(16, yR - 6)));
+      lblR.textContent = remaining.toLocaleString("pt-BR");
+    }
+
+    function renderStats(total, goal) {
+      currentTotal = Math.max(0, Number(total) || 0);
+      currentGoal = Math.max(1, Number(goal) || 1000);
+      const pct = Math.min(100, Math.round((currentTotal / currentGoal) * 100));
+
+      document.getElementById("totalCount").textContent = currentTotal.toLocaleString("pt-BR");
+      document.getElementById("goalLabel").textContent = `Meta: ${currentGoal.toLocaleString("pt-BR")} (${pct}%)`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("goalInput").value = currentGoal;
+
+      updateSvgChart(currentTotal, currentGoal);
+    }
+
+    // 1. Carregar estatísticas públicas ao abrir a página
+    async function loadPublicStats() {
+      if (!isSupabaseConfigured()) {
+        renderStats(0, 1000);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/obter_estatisticas_publicas`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({})
+        });
+
+        if (!res.ok) return;
+        const data = await res.json();
+        renderStats(data?.total ?? 0, data?.meta ?? 1000);
+      } catch {
+        renderStats(currentTotal, currentGoal);
+      }
+    }
+
+    const cpfInput = document.getElementById("cpf");
+    cpfInput.addEventListener("input", () => {
+      cpfInput.value = formatCPF(cpfInput.value);
+    });
+
+    const petitionForm = document.getElementById("petitionForm");
+    const submitPetitionBtn = document.getElementById("submitPetitionBtn");
+    const feedback = document.getElementById("formFeedback");
+
+    function showFeedback(message, type) {
+      feedback.textContent = message;
+      feedback.className = `alert ${type === "ok" ? "alert-success" : "alert-error"}`;
+    }
+
+    // 2. Enviar assinatura via função RPC segura
+    petitionForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById("fullName").value.trim().replace(/\s+/g, " ");
+      const cpfDigits = onlyDigits(cpfInput.value);
+      const consent = document.getElementById("lgpdConsent").checked;
+
+      if (fullName.split(" ").length < 2 || fullName.length < 5) {
+        showFeedback("Por favor, informe o seu nome completo.", "err");
+        return;
+      }
+      if (!isValidCPF(cpfDigits)) {
+        showFeedback("CPF inválido. Verifique os números digitados.", "err");
+        return;
+      }
+      if (!consent) {
+        showFeedback("É necessário aceitar o termo de consentimento da LGPD para registrar sua assinatura.", "err");
+        return;
+      }
+      if (!isSupabaseConfigured()) {
+        showFeedback("Configure SUPABASE_URL e SUPABASE_ANON_KEY no código antes de coletar assinaturas.", "err");
+        return;
+      }
+
+      submitPetitionBtn.disabled = true;
+      submitPetitionBtn.textContent = "Registrando...";
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/registrar_assinatura`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({
+            p_nome: fullName,
+            p_cpf: cpfDigits,
+            p_consentimento: true
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data?.ok) {
+          showFeedback(data?.error || "Não foi possível concluir o registro.", "err");
+          return;
+        }
+
+        petitionForm.reset();
+        renderStats(data.total ?? currentTotal + 1, currentGoal);
+        showFeedback("Assinatura registrada com sucesso e protegida conforme a LGPD.", "ok");
+
+        if (adminAccessToken) {
+          await fetchAdminSignatures();
+        }
+      } catch {
+        showFeedback("Erro de conexão ao registrar a assinatura. Tente novamente.", "err");
+      } finally {
+        submitPetitionBtn.disabled = false;
+        submitPetitionBtn.textContent = "Confirmar Assinatura";
+      }
+    });
+
+    // 3. Autenticação do administrador e leitura/gestão restrita da lista
+    const modal = document.getElementById("adminModal");
+    const adminPanel = document.getElementById("adminPanel");
+
+    document.getElementById("openAdminBtn").addEventListener("click", async () => {
+      if (adminAccessToken) {
+        adminPanel.style.display = "block";
+        adminPanel.scrollIntoView({ behavior: "smooth" });
+        await fetchAdminSignatures();
+      } else {
+        document.getElementById("adminLoginError").className = "alert";
+        document.getElementById("adminPassword").value = "";
+        modal.classList.add("open");
+      }
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const errEl = document.getElementById("adminLoginError");
+      const btn = document.getElementById("modalSubmitBtn");
+
+      if (!isSupabaseConfigured()) {
+        errEl.textContent = "Configure SUPABASE_URL e SUPABASE_ANON_KEY no código.";
+        errEl.className = "alert alert-error";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Entrando...";
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data?.access_token) {
+          errEl.textContent = "E-mail ou senha inválidos.";
+          errEl.className = "alert alert-error";
+          return;
+        }
+
+        adminAccessToken = data.access_token;
+        adminUserEmail = data.user?.email || email;
+        document.getElementById("adminSessionInfo").textContent =
+          `Sessão autenticada: ${adminUserEmail} • Dados sob sigilo (LGPD).`;
+
+        modal.classList.remove("open");
+        adminPanel.style.display = "block";
+        await fetchAdminSignatures();
+        adminPanel.scrollIntoView({ behavior: "smooth" });
+      } catch {
+        errEl.textContent = "Falha na autenticação com o servidor.";
+        errEl.className = "alert alert-error";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar";
+      }
+    });
+
+    document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+      adminAccessToken = null;
+      adminUserEmail = "";
+      cachedSignatures = [];
+      document.getElementById("adminTableBody").innerHTML = "";
+      adminPanel.style.display = "none";
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function fetchAdminSignatures() {
+      if (!adminAccessToken) return;
+
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/assinaturas?select=id,nome_completo,cpf,consentimento_lgpd,criado_em&order=criado_em.desc`,
+          {
+            method: "GET",
+            headers: {
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": `Bearer ${adminAccessToken}`
+            }
+          }
+        );
+
+        if (res.status === 401 || res.status === 403) {
+          adminAccessToken = null;
+          adminPanel.style.display = "none";
+          alert("Sessão expirada ou sem permissão. Faça login novamente.");
+          return;
+        }
+
+        const rows = await res.json();
+        cachedSignatures = Array.isArray(rows) ? rows : [];
+        renderAdminTable();
+      } catch {
+        alert("Não foi possível carregar a lista de assinaturas.");
+      }
+    }
+
+    function renderAdminTable() {
+      if (!adminAccessToken) return;
+      const query = (document.getElementById("searchAdmin").value || "").toLowerCase().trim();
+      const qDigits = onlyDigits(query);
+      const tbody = document.getElementById("adminTableBody");
+
+      const filtered = cachedSignatures.filter(s => {
+        const nome = s.nome_completo || "";
+        const cpfFmt = formatCPF(s.cpf || "");
+        const matchName = nome.toLowerCase().includes(query);
+        const matchCpf = qDigits ? onlyDigits(s.cpf).includes(qDigits) : cpfFmt.includes(query);
+        return !query || matchName || matchCpf;
+      });
+
+      tbody.innerHTML = filtered.length
+        ? filtered.map((s, idx) => {
+            const dt = s.criado_em ? new Date(s.criado_em).toLocaleString("pt-BR") : "";
+            return `
+              <tr>
+                <td>${idx + 1}</td>
+                <td>${escapeHtml(s.nome_completo)}</td>
+                <td>${escapeHtml(formatCPF(s.cpf))}</td>
+                <td>${s.consentimento_lgpd ? "Sim (LGPD)" : "Não"}</td>
+                <td>${escapeHtml(dt)}</td>
+                <td class="no-print">
+                  <button type="button" class="btn btn-danger" style="padding:6px 10px; font-size:0.8rem;" onclick="deleteSignature('${escapeHtml(s.id)}')">
+                    Excluir
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">Nenhuma assinatura encontrada.</td></tr>`;
+    }
+
+    window.deleteSignature = async function (id) {
+      if (!adminAccessToken) return;
+      if (!confirm("Deseja remover este registro de assinatura do banco de dados?")) return;
+
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/assinaturas?id=eq.${encodeURIComponent(id)}`,
+          {
+            method: "DELETE",
+            headers: {
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": `Bearer ${adminAccessToken}`,
+              "Prefer": "return=minimal"
+            }
+          }
+        );
+
+        if (!res.ok) {
+          alert("Não foi possível excluir o registro.");
+          return;
+        }
+
+        await fetchAdminSignatures();
+        await loadPublicStats();
+      } catch {
+        alert("Erro de conexão ao excluir registro.");
+      }
+    };
+
+    document.getElementById("searchAdmin").addEventListener("input", renderAdminTable);
+
+    document.getElementById("updateGoalBtn").addEventListener("click", async () => {
+      if (!adminAccessToken) return;
+      const val = parseInt(document.getElementById("goalInput").value, 10);
+      if (!Number.isFinite(val) || val <= 0) {
+        alert("Informe uma meta numérica maior que zero.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/config_campanha?id=eq.1`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${adminAccessToken}`,
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({ meta_assinaturas: val })
+        });
+
+        if (!res.ok) {
+          alert("Não foi possível atualizar a meta.");
+          return;
+        }
+
+        await loadPublicStats();
+        alert("Meta atualizada com sucesso.");
+      } catch {
+        alert("Erro de conexão ao atualizar a meta.");
+      }
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!adminAccessToken) return;
+      const header = ["Ordem", "Nome Completo", "CPF", "Consentimento LGPD", "Data/Hora"];
+      const rows = cachedSignatures.map((s, i) => [
+        i + 1,
+        `"${String(s.nome_completo || "").replace(/"/g, '""')}"`,
+        `"${formatCPF(s.cpf || "")}"`,
+        s.consentimento_lgpd ? "Sim" : "Não",
+        `"${s.criado_em ? new Date(s.criado_em).toLocaleString("pt-BR") : ""}"`
+      ]);
+      const csvContent = "\uFEFF" + [header.join(";"), ...rows.map(r => r.join(";"))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "abaixo-assinado-dignidade-ja-assinaturas.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    loadPublicStats();
+  </script>
+</body>
+</html>
